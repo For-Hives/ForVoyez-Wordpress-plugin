@@ -3,6 +3,10 @@
 	"extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
 	"minimumReleaseAge": "1 day",
 	"osvVulnerabilityAlerts": true,
+	"vulnerabilityAlerts": {
+		"description": "A security fix raises the range too: the default of this block refreshes the lockfile only and wins over the rules below, which npm refuses for a package forced in \"overrides\".",
+		"rangeStrategy": "bump"
+	},
 	"platformAutomerge": false,
 	"lockFileMaintenance": {
 		"enabled": true,
