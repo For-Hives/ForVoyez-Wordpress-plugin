@@ -1,7 +1,8 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
-	"minimumReleaseAge": "3 days",
+	"minimumReleaseAge": "1 day",
+	"osvVulnerabilityAlerts": true,
 	"platformAutomerge": false,
 	"lockFileMaintenance": {
 		"enabled": true,
