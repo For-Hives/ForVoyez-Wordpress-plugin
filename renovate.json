@@ -3,6 +3,10 @@
 	"extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
 	"minimumReleaseAge": "1 day",
 	"osvVulnerabilityAlerts": true,
+	"vulnerabilityAlerts": {
+		"description": "A security fix raises the range too: the default of this block refreshes the lockfile only and wins over the rules below, which npm refuses for a package forced in \"overrides\".",
+		"rangeStrategy": "bump"
+	},
 	"platformAutomerge": false,
 	"lockFileMaintenance": {
 		"enabled": true,
@@ -10,6 +14,12 @@
 		"description": "Lockfile maintenance refreshes transitive npm packages that minimumReleaseAge does not hold back, and deploy.yaml runs npm run build:css in the job that holds the SVN secrets: review it by hand."
 	},
 	"packageRules": [
+		{
+			"description": "An npm package forced in \"overrides\" and already allowed by its range: by default Renovate only refreshes the lockfile with \"npm install <package>@<version>\", which npm refuses (EOVERRIDE, the package is not a direct dependency), so the pull request is never opened. Raising the range in package.json is accepted by npm.",
+			"matchManagers": ["npm"],
+			"matchDepTypes": ["overrides"],
+			"rangeStrategy": "bump"
+		},
 		{
 			"description": "composer.lock is not tracked and composer.json only holds ^ ranges: with the default strategy Renovate proposes majors only and CI silently installs any new minor. Bump the range so each minor or patch of the PHP tooling goes through a pull request and the tests.",
 			"matchManagers": ["composer"],
