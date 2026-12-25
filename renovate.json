@@ -11,6 +11,12 @@
 	},
 	"packageRules": [
 		{
+			"description": "An npm package forced in \"overrides\" and already allowed by its range: by default Renovate only refreshes the lockfile with \"npm install <package>@<version>\", which npm refuses (EOVERRIDE, the package is not a direct dependency), so the pull request is never opened. Raising the range in package.json is accepted by npm.",
+			"matchManagers": ["npm"],
+			"matchDepTypes": ["overrides"],
+			"rangeStrategy": "bump"
+		},
+		{
 			"description": "composer.lock is not tracked and composer.json only holds ^ ranges: with the default strategy Renovate proposes majors only and CI silently installs any new minor. Bump the range so each minor or patch of the PHP tooling goes through a pull request and the tests.",
 			"matchManagers": ["composer"],
 			"rangeStrategy": "bump"
