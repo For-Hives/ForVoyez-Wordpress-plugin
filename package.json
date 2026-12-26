@@ -46,7 +46,7 @@
 	},
 	"overrides": {
 		"flat-cache": "^6.1.25",
-		"minimatch": "^11.0.1",
+		"minimatch": "^11.0.23",
 		"yaml": "^2.8.3"
 	}
 }
