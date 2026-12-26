@@ -213,7 +213,7 @@ For more detailed documentation, please visit our [official documentation](https
 
 = Source code =
 
-The admin stylesheet `assets/css/admin-tailwind.css` is compiled and minified with Tailwind CSS. Its uncompiled source (`assets/src/admin-tailwind.css`, `tailwind.config.js`) and the build command (`npm run build:css`) are in the public repository: [github.com/For-Hives/ForVoyez-Wordpress-plugin](https://github.com/For-Hives/ForVoyez-Wordpress-plugin).
+The admin stylesheet `assets/css/admin-tailwind.css` is compiled and minified with Tailwind CSS. Its uncompiled source (`assets/src/`) and the build command (`npm run build:css`) are in the public repository: [github.com/For-Hives/ForVoyez-Wordpress-plugin](https://github.com/For-Hives/ForVoyez-Wordpress-plugin).
 
 For support, feature requests, or to report bugs, please visit our [website](https://forvoyez.com/contact?utm_source=wordpress.org&utm_medium=readme&utm_campaign=listing&utm_content=contact).
 
