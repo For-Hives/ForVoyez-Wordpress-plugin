@@ -35,6 +35,11 @@
 			"automergeStrategy": "squash"
 		},
 		{
+			"description": "wpcs 3.4.1 (^3.13.5) and phpcompatibility-wp 2.1.8 (^3.3) refuse PHP_CodeSniffer 4: composer cannot install it. The updates of v3 still come. Remove this rule once a stable release of both accepts v4 (phpcompatibility-wp 3 requires it), and raise the three together.",
+			"matchPackageNames": ["squizlabs/php_codesniffer"],
+			"allowedVersions": "<4"
+		},
+		{
 			"description": "No test runs deploy.yaml: a broken action would only show at the next release. GitHub Actions updates stay as pull requests to review.",
 			"matchManagers": ["github-actions"],
 			"automerge": false
