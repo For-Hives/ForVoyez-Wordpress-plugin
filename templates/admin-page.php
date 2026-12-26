@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 
 ?>
 
-<div class="wrap p-6 min-h-screen relative [&_button,a]:shadow-none [&_button,a]:outline-none">
+<div class="wrap p-6 min-h-screen relative">
     <h1 class="text-3xl font-bold mb-6 text-gray-800">
     <?php esc_html_e('Auto Alt Text for Images', 'auto-alt-text-for-images'); ?>
     </h1>
@@ -106,7 +106,7 @@ if (!defined('ABSPATH')) {
                         ); ?>
                         </span>
 						<select id="forvoyez-per-page" name="per_page"
-								class="form-select rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+								class="form-select rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200/50">
 							<option value="25">25</option>
 							<option value="50">50</option>
 							<option value="100">100</option>
@@ -185,7 +185,7 @@ if (!defined('ABSPATH')) {
 		<!-- Pagination will be loaded here dynamically -->
 	</div>
 
-	<div id="forvoyez-confirm-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 overflow-y-auto h-full w-full" style="z-index: 1000;">
+	<div id="forvoyez-confirm-modal" class="hidden fixed inset-0 bg-black/50 overflow-y-auto h-full w-full" style="z-index: 1000;">
 		<div class="relative top-1/2 -translate-y-1/2 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
             <h2 class="text-2xl font-bold mb-4 text-gray-800">
             <?php esc_html_e('Confirm Analysis', 'auto-alt-text-for-images'); ?>

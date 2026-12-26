@@ -1,5 +1,6 @@
 module.exports = {
 	plugins: ['prettier-plugin-tailwindcss', '@prettier/plugin-php'],
+	tailwindStylesheet: './assets/src/admin-tailwind.css',
 	embeddedLanguageFormatting: 'auto',
 	htmlWhitespaceSensitivity: 'css',
 	quoteProps: 'as-needed',

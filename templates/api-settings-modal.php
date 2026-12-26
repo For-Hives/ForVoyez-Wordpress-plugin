@@ -7,7 +7,7 @@ if ( !defined( 'ABSPATH' ) ) {
 $settings = new Forvoyez_Settings();
 $api_key  = $settings->get_api_key();
 ?>
-<div class="forvoyez-api-settings-modal hidden fixed inset-0 bg-black bg-opacity-50 overflow-y-auto h-full w-full" style="z-index: 1000;">
+<div class="forvoyez-api-settings-modal hidden fixed inset-0 bg-black/50 overflow-y-auto h-full w-full" style="z-index: 1000;">
     <div class="relative top-1/2 -translate-y-1/2 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
         <h2 class="text-2xl font-bold mb-4 text-gray-800">
         <?php
@@ -26,7 +26,7 @@ esc_html_e(
 ?>
         </p>
         <div class="relative">
-            <input type="password" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" class="forvoyez-api-key-input w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" name="forvoyez_api_key" value="
+            <input type="password" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" class="forvoyez-api-key-input w-full px-3 py-2 border rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500" name="forvoyez_api_key" value="
             <?php
 	echo esc_attr(
 		$api_key,

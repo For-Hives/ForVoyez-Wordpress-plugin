@@ -1,13 +1,130 @@
 /*
- * Source of assets/css/admin-tailwind.css, the styles of the plugin admin page.
- * Rebuild after changing Tailwind classes in templates/, includes/ or the admin
- * scripts: npm run build:css
+ * Source of assets/css/admin-tailwind.css, the styles of the plugin admin page
+ * (Tailwind CSS v4). Rebuild after changing Tailwind classes in templates/,
+ * includes/ or the admin scripts: npm run build:css
  *
- * The base layer (preflight) is deliberately not wrapped in a cascade layer:
- * the Tailwind Play CDN used before appended its <style> at the end of <head>,
- * after the wp-admin stylesheets, so preflight already overrode the wp-admin
- * element styles (headings, paragraph margins, list indentation).
+ * Nothing here goes in a cascade layer, unlike `@import 'tailwindcss'`: the
+ * wp-admin stylesheets are not layered, so any of their rules would win over a
+ * layered reset or utility.
+ *
+ * theme(inline) writes the values in the utilities instead of variables on
+ * :root, whose names (--spacing, --color-white...) are shared by every plugin
+ * built with Tailwind v4.
  */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss/theme.css' theme(inline);
+@import './preflight.css';
+@import 'tailwindcss/utilities.css' source(none);
+
+@source '../../templates/**/*.php';
+@source '../../includes/**/*.php';
+@source '../js/admin-script.js';
+
+/* False positive from the `$container` variable in admin-script.js. */
+@source not inline('container');
+
+/* Values of Tailwind v3 that v4 changed, to keep the look of the page. */
+@theme inline {
+	--color-forvoyez-primary: #4a90e2;
+	--color-forvoyez-secondary: #50e3c2;
+
+	--color-gray-50: #f9fafb;
+	--color-gray-100: #f3f4f6;
+	--color-gray-200: #e5e7eb;
+	--color-gray-300: #d1d5db;
+	--color-gray-400: #9ca3af;
+	--color-gray-500: #6b7280;
+	--color-gray-600: #4b5563;
+	--color-gray-700: #374151;
+	--color-gray-800: #1f2937;
+	--color-gray-900: #111827;
+	--color-blue-100: #dbeafe;
+	--color-blue-200: #bfdbfe;
+	--color-blue-300: #93c5fd;
+	--color-blue-500: #3b82f6;
+	--color-blue-600: #2563eb;
+	--color-blue-700: #1d4ed8;
+	--color-green-100: #dcfce7;
+	--color-green-400: #4ade80;
+	--color-green-500: #22c55e;
+	--color-green-800: #166534;
+	--color-red-50: #fef2f2;
+	--color-red-100: #fee2e2;
+	--color-red-400: #f87171;
+	--color-red-500: #ef4444;
+	--color-red-600: #dc2626;
+	--color-red-700: #b91c1c;
+	--color-red-800: #991b1b;
+	--color-yellow-100: #fef9c3;
+	--color-yellow-500: #eab308;
+	--color-yellow-700: #a16207;
+	--color-yellow-800: #854d0e;
+
+	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	--default-ring-width: 3px;
+
+	--text-xs--line-height: 1rem;
+	--text-sm--line-height: 1.25rem;
+	--text-lg--line-height: 1.75rem;
+	--text-2xl--line-height: 2rem;
+	--text-3xl--line-height: 2.25rem;
+}
+
+/* v4 only applies hover: on devices with a pointer that hovers. */
+@custom-variant hover (&:hover);
+
+/*
+ * space-* and divide-*: the v4 selectors have no specificity (:where) and lose
+ * to the element rules of wp-admin ("li", "p"...). Keep the v3 rules.
+ */
+@source not inline('space-{x-{1,2,4},y-{2,4}}');
+@source not inline('{,sm:}divide-{x,y,gray-200}');
+
+.space-x-1 > :not([hidden]) ~ :not([hidden]) {
+	margin-left: 0.25rem;
+	margin-right: 0;
+}
+
+.space-x-2 > :not([hidden]) ~ :not([hidden]) {
+	margin-left: 0.5rem;
+	margin-right: 0;
+}
+
+.space-x-4 > :not([hidden]) ~ :not([hidden]) {
+	margin-left: 1rem;
+	margin-right: 0;
+}
+
+.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+	margin-bottom: 0;
+	margin-top: 0.5rem;
+}
+
+.space-y-4 > :not([hidden]) ~ :not([hidden]) {
+	margin-bottom: 0;
+	margin-top: 1rem;
+}
+
+.divide-x > :not([hidden]) ~ :not([hidden]) {
+	border-left-width: 1px;
+	border-right-width: 0;
+}
+
+.divide-y > :not([hidden]) ~ :not([hidden]) {
+	border-bottom-width: 0;
+	border-top-width: 1px;
+}
+
+.divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+	border-color: --theme(--color-gray-200);
+}
+
+@variant sm {
+	.sm\:divide-y > :not([hidden]) ~ :not([hidden]) {
+		border-bottom-width: 0;
+		border-top-width: 1px;
+	}
+
+	.sm\:divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+		border-color: --theme(--color-gray-200);
+	}
+}

@@ -26,7 +26,7 @@ module.exports = [
 	},
 	// CommonJS config files.
 	{
-		files: ['eslint.config.js', '.prettierrc.js', 'tailwind.config.js'],
+		files: ['eslint.config.js', '.prettierrc.js'],
 		languageOptions: { sourceType: 'commonjs' },
 	},
 ]
