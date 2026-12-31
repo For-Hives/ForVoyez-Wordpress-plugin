@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         # 8.0 is the minimum declared in the plugin header and readme.txt.
-        php: ['8.0', '8.2', '8.4']
+        php: ['8.0', '8.2', '8.4', '8.5']
 
     services:
       mariadb:
@@ -131,7 +131,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
-          php-version: '8.2'
+          php-version: '8.4'
           tools: composer:v2
           coverage: none
 
@@ -146,7 +146,7 @@ jobs:
       # phpcs.xml sets testVersion but never loads PHPCompatibility: check the
       # minimum declared in the plugin header and readme.txt separately.
       # PHPCompatibility 9.3.x has no sniff for PHP 8.x itself (removals and
-      # deprecations up to 7.4 only): PHP 8.0/8.2/8.4 support is proven by
+      # deprecations up to 7.4 only): PHP 8.0 to 8.5 support is proven by
       # php -l and PHPUnit in the php-tests matrix.
       - name: Check PHPCompatibilityWP (testVersion 8.0-, sniffs up to PHP 7.4)
         run: |
@@ -165,7 +165,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
-          php-version: '8.2'
+          php-version: '8.4'
           tools: composer:v2
           coverage: none
 
@@ -235,7 +235,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
-          php-version: '8.2'
+          php-version: '8.4'
           tools: wp-cli
           coverage: none
 
