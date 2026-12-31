@@ -1,6 +1,7 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+	"timezone": "Europe/Paris",
 	"minimumReleaseAge": "1 day",
 	"osvVulnerabilityAlerts": true,
 	"vulnerabilityAlerts": {
@@ -10,8 +11,11 @@
 	"platformAutomerge": false,
 	"lockFileMaintenance": {
 		"enabled": true,
+		"schedule": ["* * * * 1"],
+		"prHourlyLimit": 0,
+		"prConcurrentLimit": 0,
 		"automerge": false,
-		"description": "Lockfile maintenance refreshes transitive npm packages that minimumReleaseAge does not hold back, and deploy.yaml runs npm run build:css in the job that holds the SVN secrets: review it by hand."
+		"description": "Lockfile maintenance refreshes transitive npm packages that minimumReleaseAge does not hold back, and deploy.yaml runs npm run build:css in the job that holds the SVN secrets: review it by hand. All Monday and outside the pull request limits: Renovate runs every 4 hours and creates this refresh last, so with the default slot (before 4 am) or 2 pull requests already opened in the hour it missed its week."
 	},
 	"packageRules": [
 		{
